@@ -9,6 +9,7 @@ import json
 import sys
 import xml.etree.ElementTree as ElementTree
 from io import StringIO
+from urllib.parse import urlparse
 
 try:
     import web_pdb  # Web debug tool
@@ -331,7 +332,7 @@ class ManageHttpCall(object):
         for head, read_size in lst_start_max:
             # Form the HTTP call 
             str_http = HTTP_CKAN_ALL.format(self.root_url, head, read_size, self.open_map_filter)
-            response = FME_utils.make_http_call(self, feature, session, str_http, True)  # Read the CKAN server
+            response = FME_utils.make_http_call(self, feature, session, str_http, True, header={})  # Read the CKAN server
             
             if response.status_code == HTTP_OK:
                 try:
@@ -381,9 +382,11 @@ class ManageHttpCall(object):
         
         # Create a session to be used to make http request
         session = FME_utils.create_session()
+        if urlparse(self.root_url).hostname == "open.yukon.ca":
+            session.headers["User-Agent"] = "NRCan federated search"
     
         # Get the header of the web service
-        response = FME_utils.make_http_call(self, feature, session, str_http)
+        response = FME_utils.make_http_call(self, feature, session, str_http, header={})
         
         if self.type_requete == CKAN_ALL_RECORDS:
             # Extarct information
