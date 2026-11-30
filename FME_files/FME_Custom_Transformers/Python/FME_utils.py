@@ -496,7 +496,7 @@ class FME_utils:
             #if status_code is not 200; try to add a User-Agent header with the latest version of Chrome on 2023-10-16
             #migth need to be updated in the future
             if status_code != HTTP_OK:
-                user_agent = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/117.0.0.0 Safari/537.36'}
+                user_agent = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.8103.79 Safari/537.36'}
                 header.update(user_agent)
                 response = session.get(str_http, headers = header, verify=False, timeout=timeout,  allow_redirects=True)
                 status_code = response.status_code
