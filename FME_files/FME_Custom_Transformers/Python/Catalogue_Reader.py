@@ -384,7 +384,8 @@ class ManageHttpCall(object):
         session = FME_utils.create_session()
         if urlparse(self.root_url).hostname == "open.yukon.ca":
             session.headers["User-Agent"] = "NRCan federated search"
-    
+        elif urlparse(self.root_url).hostname == "https://www.geomatics.gov.nt.ca":
+            session.headers["User-Agent"] = "CFS-GeospatialClient/1.0 (Python; automated data retrieval)"    
         # Get the header of the web service
         response = FME_utils.make_http_call(self, feature, session, str_http, header={})
         
